@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import "./cat.css";
 
 export function CatMark() {
@@ -28,28 +25,28 @@ function CatDrawing() {
         <path d="M40 64Q49 65 56 60" stroke="var(--cat-collar)" strokeWidth="3" fill="none" />
       </g>
     </g>
+    <g className="cat-perch" stroke="var(--cat-edge)" strokeWidth="1.5" strokeLinejoin="round">
+      <path fill="var(--cat-coat)" d="M51 49Q42 55 42 75Q41 84 37 89Q35 94 48 93L55 89Q63 95 81 92Q93 90 89 78Q85 62 69 52Z" />
+      <g className="cat-look">
+      <path fill="var(--cat-coat)" d="M40 39Q38 30 40 21Q41 17 45 21L55 29Q63 26 69 29L79 23Q83 22 81 29L78 42Q78 56 62 59Q45 59 40 47Z" />
+      <path fill="var(--cat-ear)" stroke="none" d="m43 25 7 5-6 4zm34 3-6 5 5 2z" />
+      <path d="M46 44q3 2 6 0m10-1q3 2 6-1" stroke="var(--cat-eye)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <path fill="var(--cat-nose)" stroke="none" d="m53 48 6-1-2 4z" />
+      <path d="M51 57q9 4 18-1" stroke="var(--cat-collar)" strokeWidth="3" fill="none" />
+      </g>
+      <g className="cat-forepaw" fill="none" strokeLinecap="round">
+        <path d="M52 65Q54 73 49 85l-5 2" strokeWidth="8" />
+        <path d="M52 65Q54 73 49 85l-5 2" stroke="var(--cat-coat)" strokeWidth="6" />
+      </g>
+      <path d="M81 78q15 17-5 17l-19-1" fill="none" stroke="var(--cat-edge)" strokeWidth="8" strokeLinecap="round" />
+      <path d="M81 78q15 17-5 17l-19-1" fill="none" stroke="var(--cat-coat)" strokeWidth="6" strokeLinecap="round" />
+    </g>
   </svg>;
 }
 
 export function Cat() {
-  const [paused, setPaused] = useState(false);
-  const [inactive, setInactive] = useState(true);
-  const [reduced, setReduced] = useState(false);
-  const area = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    let inView = false;
-    const update = () => { setReduced(media.matches); setInactive(document.hidden || !inView); };
-    const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; update(); });
-    if (area.current) observer.observe(area.current);
-    update();
-    media.addEventListener("change", update);
-    document.addEventListener("visibilitychange", update);
-    return () => { observer.disconnect(); media.removeEventListener("change", update); document.removeEventListener("visibilitychange", update); };
-  }, []);
-  return <div ref={area} className="cat-stage" data-paused={paused || inactive || reduced}>
+  return <div className="cat-stage" aria-hidden="true">
     <div className="cat-lane ivory" aria-hidden="true"><div className="cat-traveler"><div className="cat-facing"><CatDrawing /></div></div></div>
     <div className="cat-lane charcoal" aria-hidden="true"><div className="cat-traveler"><div className="cat-facing"><CatDrawing /></div></div></div>
-    {!reduced && <button className="cat-pause" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Resume animations" : "Pause animations"}</button>}
   </div>;
 }

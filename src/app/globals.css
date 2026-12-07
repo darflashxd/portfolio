@@ -96,11 +96,12 @@
 * { box-sizing: border-box; }
 /* Ink / Paper: typographic identity; full-width chapter contrast; real artifacts;
    asymmetric name; no portrait; native previews; short motion; mobile reflow. */
-.poster-intro { padding-block: 36px 64px; }
+.poster-intro { position: relative; isolation: isolate; padding-block: 36px 54px; }
+.poster-intro::before { content: ""; position: absolute; inset: 12px 0 35%; z-index: -1; pointer-events: none; background-image: radial-gradient(#9bb8ce40 1px, transparent 1px); background-size: 12px 12px; mask-image: radial-gradient(ellipse at 73% 24%, black, transparent 64%); }
 .poster-meta { display: flex; justify-content: space-between; gap: 20px; }
 .poster-intro h1 { font-family: var(--font-display),sans-serif; font-weight: 400; font-size: clamp(60px,10.5vw,150px); line-height: .94; letter-spacing: -.065em; margin-block: 42px; }
 .poster-intro h1 > span { display: block; animation: field-enter 450ms ease-out; }
-.poster-intro h1 > span:last-child { text-align: right; }
+.poster-intro h1 > span:last-child { text-align: right; color: #b8cee2; }
 .poster-bottom { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; border-top: 1px solid var(--border); padding-top: 26px; }
 .poster-bottom .poster-role { font-size: clamp(21px,2.2vw,32px); line-height: 1.3; letter-spacing: -.7px; }
 .poster-bottom > div > p { color: var(--muted); font-size: 14px; max-width: 48ch; }
@@ -119,7 +120,11 @@
 .paper-section { --foreground: #18212b; --background: #d4d0c5; --surface: #c9c5ba; --muted: #414b53; --accent: #2449a8; --border: #a8aaa4; color-scheme: light; background: var(--background); color: var(--foreground); }
 .paper-section .shell { position: relative; }
 .chapter-title { font-family: var(--font-display),sans-serif; font-size: clamp(42px,6.6vw,92px); line-height: .96; letter-spacing: -.055em; font-weight: 400; }
-.paper-section .field-project { padding-block: 30px 64px; }
+.paper-section .field-project { padding-block: 30px 64px; position: relative; }
+.field-project::before,.writing-row::before { content: ""; position: absolute; top: -1px; left: 0; width: 64px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(.24); transition: transform 190ms ease; pointer-events: none; }
+.writing-row { position: relative; }
+.field-project:focus-within::before,.writing-row:focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) { .field-project:hover::before,.writing-row:hover::before { transform: scaleX(1); } }
 .paper-section .field-project h3 { font-size: clamp(30px,3.5vw,48px); }
 .paper-section .field-artifact,.paper-section .product-preview { border-radius: 2px; }
 .paper-section .project-pomicat .field-project-body { grid-template-columns: 1fr; gap: 24px; }

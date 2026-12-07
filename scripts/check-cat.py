@@ -9,19 +9,16 @@ with sync_playwright() as p:
         page.goto(sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3000", wait_until="networkidle")
         stage = page.locator(".cat-stage")
         stage.scroll_into_view_if_needed()
-        page.wait_for_function('document.querySelector(".cat-stage").dataset.paused === "false"')
         assert page.locator(".cat-traveler").count() == 2
-        assert page.locator(".cat-character").count() == 0
-        pause = page.get_by_role("button", name="Pause animations", exact=True)
-        pause.focus()
-        page.keyboard.press("Enter")
-        assert stage.get_attribute("data-paused") == "true"
-        page.get_by_role("button", name="Resume animations", exact=True).click()
-        assert stage.get_attribute("data-paused") == "false"
+        assert stage.locator("button").count() == 0
+        animations = stage.evaluate("e => Object.fromEntries(e.getAnimations({subtree:true}).map(a => [a.animationName, a.effect.getComputedTiming().endTime]))")
+        assert {"cat-pounce", "cat-listen", "cat-stretch", "cat-wash", "cat-nuzzle"} <= animations.keys(), animations
+        assert max(animations.values()) <= 5000, animations
+        stage.evaluate("e => Promise.all(e.getAnimations({subtree:true}).map(a => a.finished))")
+        assert stage.locator('.cat-perch').first.evaluate('e => getComputedStyle(e).opacity') == '1'
         page.emulate_media(reduced_motion="reduce")
-        page.wait_for_function('document.querySelector(".cat-stage").dataset.paused === "true"')
         assert page.locator(".cat-traveler").first.evaluate('(e)=>getComputedStyle(e).animationName') == "none"
         assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
-        print(f"PASS {width}px: two automatic cats, pause/resume, reduced motion, no overflow")
+        print(f"PASS {width}px: automatic walks, settled poses, no controls, reduced motion, no overflow")
         page.close()
     browser.close()
