@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
-import { work } from "@/data/work";
+import { pomicatArsenal, work } from "@/data/work";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Experience } from "@/components/Experience";
@@ -19,12 +19,31 @@ export default function Home() {
       <div className="poster-meta"><p className="eyebrow">Cybersecurity · BINUS University</p><p className="eyebrow">Tangerang &amp; Jakarta, Indonesia</p></div>
       <h1 id="intro-title"><span>AHMAD RAFI</span><span>SUTANTO</span></h1>
       <Cat />
+      <Link className="arsenal-feature" href="/work/pomicat#arsenal">
+        <span><strong>{pomicatArsenal.event}</strong><small>{pomicatArsenal.selection}</small></span>
+        <span className="arsenal-action">Explore PomiCat <ArrowUpRight size={18} aria-hidden="true" /></span>
+      </Link>
       <div className="poster-bottom"><p className="poster-role">Digital forensics<br />&amp; defensive security.</p><div><p>Cybersecurity undergraduate at BINUS University. I build forensic challenges, privacy tools, and competition infrastructure.</p><div className="actions"><a className="text-link" href="#work">Explore selected work <ArrowDown size={16} /></a><a className="text-link" href={siteInfo.resumeUrl} target="_blank" rel="noopener noreferrer">View CV <ArrowUpRight size={16} /><span className="sr-only"> (PDF, opens in new tab)</span></a></div></div></div>
       <div className="hero-proof" aria-label="Verified credentials and team awards"><a href={btl1.credentialUrl} target="_blank" rel="noopener noreferrer"><Image className="hero-proof-badge" src="/images/certifications/cert-btl1.png" alt="Blue Team Level 1 badge" width={72} height={72} sizes="72px" /><span className="hero-proof-copy"><span>Professional certification / 2026</span><strong>Blue Team Level 1</strong><small>Verify on Credly <ArrowUpRight size={13} /></small></span><span className="sr-only"> (opens in new tab)</span></a><a href={award.resultsUrl} target="_blank" rel="noopener noreferrer"><Image className="hero-proof-certificate" src="/images/certifications/cyber-frontier-preview.webp" alt="Cyber Frontier 2026 third-place team certificate" width={706} height={1000} sizes="56px" /><span className="hero-proof-copy"><span>National competition / Team award</span><strong>3rd Place · Best CTF Solver</strong><small>Cyber Frontier 2026 · Official results <ArrowUpRight size={13} /></small></span><span className="sr-only"> (opens in new tab)</span></a></div>
     </section>
 
     <section id="work" className="section paper-section" aria-labelledby="work-title"><div className="shell"><div className="section-heading"><h2 id="work-title" className="chapter-title">Selected work</h2><p>Browser privacy tooling, forensic challenges, and CTF deployment automation.</p></div>
-      {selected.map((project) => <article className={`field-project project-${project.slug}`} key={project.slug}><div className="field-project-heading"><span className="eyebrow">{project.year}</span><span className="project-meta">{project.category}</span></div><div className="field-project-body"><div><h3><Link href={`/work/${project.slug}`}>{project.title} <ArrowUpRight size={24} /></Link></h3><p>{project.summary}</p><ul className="tool-list" aria-label="Technologies">{project.tools.slice(0, 4).map(tool => <li key={tool}>{tool}</li>)}</ul><Link className="text-link" href={`/work/${project.slug}`}>Read case study <ArrowUpRight size={16} /></Link><div className="project-sources"><p className="project-contribution">{project.contribution}</p><div className="project-actions">{project.links.map(link => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} <ArrowUpRight size={14} /><span className="sr-only"> (opens in new tab)</span></a>)}</div></div></div>{project.slug === "pomicat" ? <ProductPreview /> : project.slug === "the-poisoned-aur" ? <Link className="field-artifact aur-artifact" href={`/work/${project.slug}`} aria-label="Read The Poisoned AUR case study"><span className="aur-artifact-head">BEECTF / 2026 <span>DIGITAL FORENSICS</span></span><span className="aur-artifact-title">THE<br />POISONED<br />AUR<span className="accent">.</span></span><span className="aur-artifact-foot">Simulated investigation <ArrowUpRight size={18} /></span></Link> : <Link className="field-artifact" href={`/work/${project.slug}`} aria-label={`Read ${project.title} case study`}><Image src={project.image} alt={project.imageAlt} width={1200} height={800} sizes="(max-width: 700px) 100vw, 42vw" /><span>View project <ArrowUpRight size={16} /></span></Link>}</div></article>)}
+      {selected.map(project => (
+        <article className={`field-project project-${project.slug}`} key={project.slug}>
+          <div className="field-project-heading"><span className="eyebrow">{project.year}</span><span className="project-meta">{project.category}</span></div>
+          <h3><Link href={`/work/${project.slug}`}>{project.title} <ArrowUpRight size={24} /></Link></h3>
+          <p className="work-deck">{project.slug === "pomicat" ? "Hide sensitive details in a shared conversation, including the numbers that give them away." : project.summary}</p>
+          {project.slug === "pomicat" && <ProductPreview />}
+          {project.slug === "the-poisoned-aur" && <span className="eyebrow">Simulated investigation</span>}
+          <div className="project-sources">
+            <p className="project-contribution">{project.contribution}</p>
+            <div className="project-actions">
+              <Link className="text-link" href={`/work/${project.slug}`}>Read case study <ArrowUpRight size={16} /></Link>
+              {project.links.map(link => <a className="text-link" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} <ArrowUpRight size={14} /><span className="sr-only"> (opens in new tab)</span></a>)}
+            </div>
+          </div>
+        </article>
+      ))}
       <div className="field-additional"><span className="eyebrow">Also built</span><a href="https://github.com/darflashxd/pulmoai" className="text-link" target="_blank" rel="noopener noreferrer">PulmoAI <ArrowUpRight size={16} /><span className="sr-only"> (opens in new tab)</span></a><p>Chest X-ray classification with MobileNetV2, Flask, and React. Academic project, not a clinical diagnostic tool.</p></div>
     </div></section>
 
@@ -39,6 +58,6 @@ export default function Home() {
     <section id="about" className="section shell field-about" aria-labelledby="about-title"><div><h2 id="about-title">About me</h2></div><div><p>I’m a cybersecurity undergraduate at BINUS University. My primary focus is digital forensics, and I also work on penetration testing and reverse engineering.</p><p>Through PETIR and CSC, I author forensic challenges, document investigation workflows, and help run competitions. I also build privacy tools and deployment automation. My projects include simulations and academic work, with their scope and limitations explained in each case study.</p><a className="text-link" href={`mailto:${socials.email}`}>Get in touch <ArrowUpRight size={16} /></a></div></section>
     <Experience />
     <section id="writing" className="section shell" aria-labelledby="writing-title"><div className="section-heading"><h2 id="writing-title">Writeups</h2><p>Competition walkthroughs and reference solutions.</p></div><div className="writing-list">{ctfWriteups.items.map(item => <a key={item.id} href={item.docUrl} target="_blank" rel="noopener noreferrer" className="writing-row"><span className="writing-year">{item.year}</span><div><h3>{item.competition}</h3><p>{item.tags.filter(tag => !["Puspresnas", "BSSN"].includes(tag)).slice(-2).join(" / ")}</p></div><span className="pdf-label">PDF <ArrowUpRight size={17} /><span className="sr-only"> (opens in new tab)</span></span></a>)}</div></section>
-    <section id="contact" className="section contact-section" aria-labelledby="contact-title"><div className="shell"><p className="eyebrow">Contact</p><h2 id="contact-title">Let’s work on<br />something that matters.</h2><p>Open to internships and job opportunities in digital forensics,<br className="desktop-break" /> SOC, defensive security, and security tooling.</p><a className="contact-email" href={`mailto:${socials.email}`}>{socials.email} <ArrowUpRight aria-hidden="true" /></a><div className="contact-links"><a href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={16} /><span className="sr-only"> (opens in new tab)</span></a><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} /><span className="sr-only"> (opens in new tab)</span></a></div></div></section>
+    <section id="contact" className="section contact-section" aria-labelledby="contact-title"><div className="shell"><h2 id="contact-title">Contact</h2><p>Open to internships and roles in digital forensics, SOC, and defensive security.</p><a className="contact-email" href={`mailto:${socials.email}`}>{socials.email} <ArrowUpRight aria-hidden="true" /></a><div className="contact-links"><a href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={16} /><span className="sr-only"> (opens in new tab)</span></a><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16} /><span className="sr-only"> (opens in new tab)</span></a></div></div></section>
   </main><Footer /></>;
 }

@@ -17,6 +17,9 @@ for (const route of routes) {
     assert.match(html, /cyber-frontier-2026-third-place.jpg/);
     assert.doesNotMatch(html, /Explore The Poisoned AUR evidence|Four trails to follow/);
     assert.match(html, /PomiCat preview/);
+    assert.match(html, /Fictional chat excerpt/);
+    assert.match(html, /\$4,800/);
+    assert.match(html, /\$1,200/);
     assert.ok(html.indexOf('class="field-project project-pomicat"') < html.indexOf('class="field-project project-the-poisoned-aur"'), "PomiCat must appear first");
     assert.match(html, /class="hero-proof-badge"/);
     assert.match(html, /class="hero-proof-certificate"/);
