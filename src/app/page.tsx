@@ -31,7 +31,16 @@ export default function Home() {
       {selected.map(project => (
         <article className={`field-project project-${project.slug}`} key={project.slug}>
           <div className="field-project-heading"><span className="eyebrow">{project.year}</span><span className="project-meta">{project.category}</span></div>
-          <h3><Link href={`/work/${project.slug}`}>{project.title} <ArrowUpRight size={24} /></Link></h3>
+          <div className="project-title-row">
+            <h3><Link href={`/work/${project.slug}`}>{project.title} <ArrowUpRight size={24} /></Link></h3>
+            {project.slug === "pomicat" && (
+              <a className="arsenal-credit" href={pomicatArsenal.sessionUrl}>
+                <strong>{pomicatArsenal.event}</strong>
+                <small>Selected for a tool demo</small>
+                <span>View session <ArrowUpRight size={15} aria-hidden="true" /></span>
+              </a>
+            )}
+          </div>
           <p className="work-deck">{project.slug === "pomicat" ? "Hide sensitive details in a shared conversation, including the numbers that give them away." : project.summary}</p>
           {project.slug === "pomicat" && <ProductPreview />}
           {project.slug === "the-poisoned-aur" && <span className="eyebrow">Simulated investigation</span>}

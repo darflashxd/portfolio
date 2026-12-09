@@ -18,11 +18,10 @@ export interface WorkLink {
   href: string;
 }
 
-// Selection reported by the project author. This URL describes the program, not a session listing.
 export const pomicatArsenal = {
   event: "Black Hat Asia 2027 Arsenal",
   selection: "PomiCat selected for a tool demo",
-  programUrl: "https://asia-arsenal-cfp.blackhat.com/",
+  sessionUrl: "https://blackhat.com/asia/arsenal/schedule/index.html#pomicat-arithmetic-aware-redaction-and-encrypted-sharing-59037",
 };
 
 export interface WorkEntry {

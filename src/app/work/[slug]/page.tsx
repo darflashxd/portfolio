@@ -35,7 +35,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     {project.slug === "pomicat" && <section id="arsenal" className="arsenal-note" aria-labelledby="arsenal-title">
       <h2 id="arsenal-title">{pomicatArsenal.event}</h2>
       <p>PomiCat was selected for an open-source tool demo at Arsenal in Singapore.</p>
-      <a className="text-link" href={pomicatArsenal.programUrl}>About the Arsenal program <ArrowUpRight size={16} aria-hidden="true" /></a>
+      <a className="text-link" href={pomicatArsenal.sessionUrl}>View session on Black Hat <ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>}
     {project.screenshots ? <section className="case-gallery" aria-label="Product screenshots">
       {project.screenshots.map((shot, index) => <figure className="case-image" key={shot.src}>
