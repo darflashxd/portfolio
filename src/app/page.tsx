@@ -7,6 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Experience } from "@/components/Experience";
 import { Cat } from "@/components/Cat";
+import { ArsenalEvent } from "@/components/ArsenalEvent";
 import { CertificatePreview, ProductPreview } from "@/components/Evidence";
 
 export default function Home() {
@@ -17,13 +18,24 @@ export default function Home() {
   return <><Navbar /><main id="main-content" tabIndex={-1}>
     <section className="shell poster-intro" aria-labelledby="intro-title">
       <div className="poster-meta"><p className="eyebrow">Cybersecurity · BINUS University</p><p className="eyebrow">Tangerang &amp; Jakarta, Indonesia</p></div>
-      <h1 id="intro-title"><span>AHMAD RAFI</span><span>SUTANTO</span></h1>
+      <div className="poster-spread">
+        <div className="poster-copy">
+          <h1 id="intro-title"><span>AHMAD RAFI </span><span>SUTANTO</span></h1>
+          <p className="poster-role">Digital forensics &amp; defensive security.</p>
+          <p>I build forensic challenges, privacy tools, and competition infrastructure.</p>
+          <div className="actions">
+            <a className="button primary" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true" /></a>
+            <a className="text-link" href={siteInfo.resumeUrl} target="_blank" rel="noopener noreferrer">View CV <ArrowUpRight size={16} aria-hidden="true" /><span className="sr-only"> (PDF, opens in new tab)</span></a>
+          </div>
+        </div>
+        <Link className="arsenal-feature" href="/work/pomicat#arsenal">
+          <Image className="pomicat-hero-logo" src="/images/projects/pomicat-dark.webp" alt="PomiCat" width={740} height={169} priority unoptimized />
+          <ArsenalEvent />
+          <small>Selected for a tool demo</small>
+          <span className="arsenal-action">Explore PomiCat <ArrowUpRight size={16} aria-hidden="true" /></span>
+        </Link>
+      </div>
       <Cat />
-      <Link className="arsenal-feature" href="/work/pomicat#arsenal">
-        <span><strong>{pomicatArsenal.event}</strong><small>{pomicatArsenal.selection}</small></span>
-        <span className="arsenal-action">Explore PomiCat <ArrowUpRight size={18} aria-hidden="true" /></span>
-      </Link>
-      <div className="poster-bottom"><p className="poster-role">Digital forensics<br />&amp; defensive security.</p><div><p>Cybersecurity undergraduate at BINUS University. I build forensic challenges, privacy tools, and competition infrastructure.</p><div className="actions"><a className="text-link" href="#work">Explore selected work <ArrowDown size={16} /></a><a className="text-link" href={siteInfo.resumeUrl} target="_blank" rel="noopener noreferrer">View CV <ArrowUpRight size={16} /><span className="sr-only"> (PDF, opens in new tab)</span></a></div></div></div>
       <div className="hero-proof" aria-label="Verified credentials and team awards"><a href={btl1.credentialUrl} target="_blank" rel="noopener noreferrer"><Image className="hero-proof-badge" src="/images/certifications/cert-btl1.png" alt="Blue Team Level 1 badge" width={72} height={72} sizes="72px" /><span className="hero-proof-copy"><span>Professional certification / 2026</span><strong>Blue Team Level 1</strong><small>Verify on Credly <ArrowUpRight size={13} /></small></span><span className="sr-only"> (opens in new tab)</span></a><a href={award.resultsUrl} target="_blank" rel="noopener noreferrer"><Image className="hero-proof-certificate" src="/images/certifications/cyber-frontier-preview.webp" alt="Cyber Frontier 2026 third-place team certificate" width={706} height={1000} sizes="56px" /><span className="hero-proof-copy"><span>National competition / Team award</span><strong>3rd Place · Best CTF Solver</strong><small>Cyber Frontier 2026 · Official results <ArrowUpRight size={13} /></small></span><span className="sr-only"> (opens in new tab)</span></a></div>
     </section>
 
@@ -32,16 +44,21 @@ export default function Home() {
         <article className={`field-project project-${project.slug}`} key={project.slug}>
           <div className="field-project-heading"><span className="eyebrow">{project.year}</span><span className="project-meta">{project.category}</span></div>
           <div className="project-title-row">
-            <h3><Link href={`/work/${project.slug}`}>{project.title} <ArrowUpRight size={24} /></Link></h3>
+            <h3><Link href={`/work/${project.slug}`}>
+              {project.slug === "pomicat"
+                ? <Image className="pomicat-work-logo" src="/images/projects/pomicat-light.webp" alt={project.title} width={440} height={100} unoptimized />
+                : project.title}
+              <ArrowUpRight size={24} aria-hidden="true" />
+            </Link></h3>
             {project.slug === "pomicat" && (
               <a className="arsenal-credit" href={pomicatArsenal.sessionUrl}>
-                <strong>{pomicatArsenal.event}</strong>
+                <strong><ArsenalEvent /></strong>
                 <small>Selected for a tool demo</small>
-                <span>View session <ArrowUpRight size={15} aria-hidden="true" /></span>
+                <span className="session-link">View session <ArrowUpRight size={15} aria-hidden="true" /></span>
               </a>
             )}
           </div>
-          <p className="work-deck">{project.slug === "pomicat" ? "Hide sensitive details in a shared conversation, including the numbers that give them away." : project.summary}</p>
+          <p className="work-deck">{project.summary}</p>
           {project.slug === "pomicat" && <ProductPreview />}
           {project.slug === "the-poisoned-aur" && <span className="eyebrow">Simulated investigation</span>}
           <div className="project-sources">

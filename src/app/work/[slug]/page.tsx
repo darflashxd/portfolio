@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ArsenalEvent } from "@/components/ArsenalEvent";
 import { pomicatArsenal, work } from "@/data/work";
 
 export function generateStaticParams() {
@@ -33,7 +34,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     <Link className="text-link back-link" href="/#work"><ArrowLeft size={16} /> All work</Link>
     <header className="case-header"><p className="eyebrow">{project.category} / {project.year}</p><h1>{project.title}</h1><p className="case-summary">{project.summary}</p><p className="case-contribution">{project.contribution}</p><ul className="tool-list">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></header>
     {project.slug === "pomicat" && <section id="arsenal" className="arsenal-note" aria-labelledby="arsenal-title">
-      <h2 id="arsenal-title">{pomicatArsenal.event}</h2>
+      <h2 id="arsenal-title"><ArsenalEvent /></h2>
       <p>PomiCat was selected for an open-source tool demo at Arsenal in Singapore.</p>
       <a className="text-link" href={pomicatArsenal.sessionUrl}>View session on Black Hat <ArrowUpRight size={16} aria-hidden="true" /></a>
     </section>}
